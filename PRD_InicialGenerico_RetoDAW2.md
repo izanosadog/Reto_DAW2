@@ -91,10 +91,10 @@ Tras la decisión de jefatura, una ausencia rechazada termina ahí; una autoriza
 - Importación y exportación de datos con el sistema Peñalara.
 - El profesor solicita ausencias; cada solicitud genera un aviso y la jefatura de estudios la autoriza.
 - Buscador por horas de los profesores de guardia que están libres.
-- Prioridad para el profesorado del mismo departamento o especialidad que el ausente, con criterio modificable (departamento o historial).
+- Prioridad de cobertura: primero el profesorado del mismo departamento que el ausente y, si hay varios del mismo departamento, el que haya hecho menos guardias. El administrador puede modificar este criterio.
 - Histórico y estadísticas de guardias.
 
-**Por detallar:** formato de importación, reglas exactas de prioridad y estadísticas necesarias.
+**Por detallar:** formato de importación, opciones de configuración del criterio de prioridad y estadísticas necesarias.
 
 ## 7. App 3: Bolsa de empleo
 
@@ -105,7 +105,7 @@ Punto de encuentro entre empresas, alumnado y profesorado para ofertas de empleo
 - Alta de empresas, alumnos y profesores mediante solicitud de alta.
 - Alumnado: currículum en formato formulario, con sus capacidades, y posibilidad de adjuntar el currículum en PDF.
 - Empresas: información de la empresa y publicación de ofertas de empleo con sus características.
-- Canal de comunicación directo entre empresa y alumno (mensajería interna y correo electrónico).
+- Canal de comunicación directo entre empresa y alumno (mensajería interna y correo electrónico); la conversación puede iniciarla cualquiera de los dos.
 - Profesorado con permisos para gestionar tanto empresas como alumnado.
 
 **Por detallar:** campos de los formularios, flujo de aprobación de altas y normas de comunicación.
@@ -117,21 +117,21 @@ Mantiene la documentación asociada a los procedimientos de calidad (norma ISO),
 **Funcionalidades previstas**
 
 - Documentación organizada en árbol de carpetas, integrada con la base de datos.
-- Sincronización de la estructura local con el entorno remoto: los documentos se suben con el mismo nombre.
+- Documentación siempre sincronizada: cuando una persona modifica un documento en su carpeta local, el cambio pasa al entorno remoto y después al resto de equipos locales, si los hay. Los documentos se suben con el mismo nombre.
 - Crear, editar y borrar documentos, reflejando los cambios entre local y remoto.
 - Consulta de la documentación desde la plataforma; por ahora es visible para todos.
 - Perfiles de solo consulta y perfiles que pueden añadir, editar y borrar.
 
-**Por detallar:** sentido de la sincronización (solo de local a remoto o en ambos sentidos), gestión de conflictos y permisos por carpeta.
+**Por detallar:** frecuencia de la sincronización, gestión de conflictos si dos personas editan el mismo documento y permisos por carpeta.
 
 ## 9. App 5: Asistente virtual
 
-Chatbot que guía a cada usuario por la plataforma.
+Chatbot que explica a cada usuario cómo realizar las distintas opciones de las aplicaciones y sustituye al manual de uso.
 
 **Funcionalidades previstas**
 
-- Orientar al usuario por las distintas aplicaciones.
-- Posible apoyo como canal de comunicación en la bolsa de empleo (a confirmar).
+- Explicar paso a paso cómo hacer cada acción de las aplicaciones, en lugar de un manual de usuario.
+- Guiar al usuario por la aplicación hasta donde se realiza cada acción.
 
 **Por detallar:** alcance, tecnología (debe funcionar con los recursos del centro) y base de conocimiento.
 
@@ -172,10 +172,10 @@ Estos riesgos y dudas se irán cerrando a medida que se detalle cada apartado.
 
 - [ ] Base de datos: el motor es MySQL; falta concretar en qué servidor se aloja y quién lo administra.
 - [ ] Peñalara: ¿en qué formato se exportan los horarios y cómo se identifican las horas de guardia?
-- [ ] Prioridad de guardias: ¿por defecto manda el departamento o el historial de guardias realizadas?
-- [ ] Calidad: ¿la sincronización es solo de local a remoto o bidireccional? Eduardo habla de editar en remoto y borrar en local; Izan solo de subir desde local.
-- [ ] Bolsa de empleo: ¿quién puede iniciar una conversación, la empresa, el alumno o ambos?
-- [ ] Asistente: ¿solo guía por la plataforma o también actúa como canal en la bolsa de empleo, como sugiere Izan?
+- [ ] Prioridad de guardias: ¿qué otros criterios podrá elegir el administrador además de departamento y guardias realizadas?
+- [ ] Calidad: ¿con qué frecuencia se sincronizan los equipos locales y cómo se resuelve un conflicto si dos personas editan el mismo documento?
+- [ ] Bolsa de empleo: ¿qué normas de uso y moderación tendrá la mensajería entre empresas y alumnado?
+- [ ] Asistente: ¿cómo se mantendrá actualizado su contenido cuando cambien las aplicaciones?
 - [ ] Dominios: ¿qué dominio y subdominios se usan y quién gestiona DNS y certificados?
 - [ ] Correo: ¿hay servidor de correo saliente del centro para los avisos?
 - [ ] "Ver servicios" (Eduardo): se ha interpretado como la página de estado de las aplicaciones; confirmar.
