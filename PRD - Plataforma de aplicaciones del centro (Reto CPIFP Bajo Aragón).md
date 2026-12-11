@@ -1,6 +1,6 @@
 # PRD – Plataforma de aplicaciones del centro (Reto CPIFP Bajo Aragón)
 
-Dec 9, 2026 · @Alejandro
+Dec 9, 2026 · @Alejandro @Dudu
 
 ## 1. Resumen y contexto
 
