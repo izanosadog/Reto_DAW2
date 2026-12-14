@@ -1,0 +1,18 @@
+Aplicación /plataforma con diferentes aplicaciones
+-MVC para cada aplicación que en un futuro puedan ser independientes, se pueden instalar independientemente
+-Control de acceso/Iniciar sesión (permisos y a que tiene accesoo cada usuario con diferentes roles)
+-Crear usuarios y dar accesos a funcionalidades CRUD
+-Gestion de horarios, ausencia y guardias del profesorado: exportar del sistema/aplicación peñalara (Profesor avisa y jefe de estudios autoriza) (organziar guardias, priorizar del mismo departamento) Y histórico Poder modificar si prioriza entre departamento e historial
+-Bolsa de empleo: Empresas, alumnos y profesores. Las empresas se pueden dar de alta y los alumnos también. Al registrase los alumnos curriculum, capacidades. Empresa información de la empresa y puestos de trabajos que ofrecen y carcterísticas. Tipo Formulario. Alumnos pdf para el curriculum. Canal de comunicación directo entre empresa y alumno (poder enviarse mensajes entre ellos). Hay profesores que puedan gestionar tanto empresas como alumnos
+-Gestión de calidad/documentación Documentación asociada a procedimientos. Cuando se genera un documento se tiene que replicar la estructura que ya tienes en local y se sincronice con la estructura en remoto, poder crear nuevos, editar cuando sea en remoto, borrar cuando se borren en local Y poder acceder a ellos para consultar. Integrado con la BD. Hay gente que solo consulta y otros añadir, borrar, editar.
+-Asistente virtual (chat bot) que te guie por la aplicación 
+-Cada una su propio dominio/subdominio
+-Comunicación cifrada/segura
+-Ver servicios
+
+atorres@cpifpbajoaragon.com
+
+
+BD
+Falta concretar
+

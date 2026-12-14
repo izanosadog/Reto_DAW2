@@ -1,0 +1,60 @@
+Reto:
+
+plataforma con aplicaciones
+
+en el mismo entorno pero que se puedan migrar
+
+
+APLICACIÓN:
+
+1- control de acceso de alumnado y profesorado (diferentes roles con diferentes accesos)
+
+crud de usuarios
+
+
+
+2- gestión de horarios guardias y ausencias del profesorado, el profesor puede pedir ausencias, estas generan avisos y se puede gestionar de guardias cuando falta un profesor, la jefa de estudios tiene que aceptar esa ausencia (mediante autorización), si hay un profesor de guardia que este especializado en lo que imparte el profesor que falta, este será el primero que se escogerá (un buscador por horas para ver profesores de guardia que están libres), histórico/estadísticas de guardias, 
+
+facilidad de importación y exportación
+
+
+
+3- Bolsa de empleo --> empresas, alumnos y profesores. (Que se puedan der de alta), solicitud de alta.
+
+Se podrá meter currículum en alumnos, tipo formulario, y que se pueda adjuntar archivo
+
+empresa publique ofertas de empleo
+
+canal de comunicación(mensajería interna y correo electrónico) chatbot????
+
+
+
+4- gestión de calidad/documental (norma iso)
+procedimientos y documentación asociada, de casi todos los procesos se negra un documento
+
+automatización y consulta de la documentación desde la plataforma
+
+proceso de sincronización con entrono remoto, sincronizados con archivos de local y lo sube con el mismo nombre del documento
+
+estructura de documentos tipo el árbol
+
+carpeta en local y replicarlas en remoto
+
+toda la documentación es visible por todos (ahora)
+
+
+
+5- ASISTENTE VIRTUAL (chatbot)
+
+
+
+GENERAL:
+que este funcionando con los recursos que hay en el centro
+cada aplicación tiene que tener su dominio y subdominio 
+
+que se instalen de forma independiente
+saber el estado
+
+que se pueda trasladar/ migrara a otro servidor de forma segura
+
+atorres@cpifpbajoaragon.com
