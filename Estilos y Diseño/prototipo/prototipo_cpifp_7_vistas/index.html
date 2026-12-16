@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototipo estático de las siete vistas del CPIFP Bajo Aragón.">
+  <title>CPIFP Bajo Aragón · Prototipo de vistas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="prototype">
+    <nav class="view-selector" aria-label="Selector de las siete vistas">
+      <div class="view-tabs" role="tablist" aria-label="Vistas del prototipo">
+        <button id="tab-login" role="tab" aria-selected="true" aria-controls="login" data-view="login">Inicio de sesión</button>
+        <button id="tab-dashboard" role="tab" aria-selected="false" aria-controls="dashboard" data-view="dashboard" tabindex="-1">Panel principal</button>
+        <button id="tab-users" role="tab" aria-selected="false" aria-controls="users" data-view="users" tabindex="-1">Gestión de usuarios</button>
+        <button id="tab-calendar" role="tab" aria-selected="false" aria-controls="calendar" data-view="calendar" tabindex="-1">Horarios y guardias</button>
+        <button id="tab-jobs" role="tab" aria-selected="false" aria-controls="jobs" data-view="jobs" tabindex="-1">Bolsa de empleo</button>
+        <button id="tab-documents" role="tab" aria-selected="false" aria-controls="documents" data-view="documents" tabindex="-1">Calidad documental</button>
+        <button id="tab-chat" role="tab" aria-selected="false" aria-controls="chat" data-view="chat" tabindex="-1">Asistente virtual</button>
+      </div>
+    </nav>
+
+    <!-- 1. Inicio de sesión -->
+    <section class="view login-view" id="login" role="tabpanel" aria-labelledby="tab-login">
+      <div class="login-layout">
+        <div class="login-card">
+          <div class="login-logo institution-logo" role="img" aria-label="Logotipo CPIFP Bajo Aragón - Alcañiz, Teruel">
+            <span class="logo-mark" aria-hidden="true">CPIFP</span>
+            <span class="logo-name">Bajo Aragón</span>
+            <span class="logo-caption">Alcañiz, Teruel</span>
+          </div>
+          <form id="login-form" class="form-stack">
+            <label for="username">Usuario</label>
+            <div class="input-icon"><span data-icon="user" aria-hidden="true"></span><input id="username" name="username" autocomplete="username" placeholder="Introduce tu usuario" required></div>
+            <label for="password">Contraseña</label>
+            <div class="input-icon"><span data-icon="lock" aria-hidden="true"></span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Introduce tu contraseña" required></div>
+            <button type="submit" class="btn primary large">Entrar</button>
+            <button class="link-button" id="forgot-password" type="button">¿Has olvidado tu contraseña?</button>
+          </form>
+        </div>
+        <p class="login-institution">Centro Público Integrado de Formación Profesional<br>Bajo Aragón · Alcañiz, Teruel</p>
+      </div>
+    </section>
+
+    <!-- 2. Panel principal -->
+    <section class="view dashboard-view" id="dashboard" role="tabpanel" aria-labelledby="tab-dashboard" hidden>
+      <aside class="sidebar" aria-label="Navegación del panel">
+        <div class="institution-logo sidebar-logo" role="img" aria-label="Logotipo CPIFP Bajo Aragón - Alcañiz, Teruel">
+          <span class="logo-mark" aria-hidden="true">CPIFP</span><span class="logo-name">Bajo Aragón</span>
+        </div>
+        <nav class="sidebar-nav" aria-label="Módulos">
+          <button data-go="dashboard" aria-current="page"><span data-icon="home"></span><span>Inicio</span></button>
+          <button data-go="users"><span data-icon="users"></span><span>Usuarios</span></button>
+          <button data-go="calendar"><span data-icon="calendar"></span><span>Guardias y ausencias</span></button>
+          <button data-go="jobs"><span data-icon="briefcase"></span><span>Bolsa de empleo</span></button>
+          <button data-go="documents"><span data-icon="folder"></span><span>Calidad documental</span></button>
+          <button data-go="chat"><span data-icon="bot"></span><span>Asistente virtual</span></button>
+        </nav>
+      </aside>
+      <div class="dashboard-main">
+        <header class="topbar panel-topbar">
+          <span>Panel principal</span>
+          <div class="account"><span class="avatar">AP</span><span class="account-name">Ana Pérez</span><button class="icon-btn" data-go="login" aria-label="Cerrar sesión" title="Cerrar sesión"><span data-icon="logout"></span></button></div>
+        </header>
+        <div class="content">
+          <h2>Bienvenida, Ana</h2>
+          <div class="access-grid">
+            <button class="access-card access-duty" data-go="calendar"><span data-icon="calendar"></span><span>Guardias y ausencias</span></button>
+            <button class="access-card access-jobs" data-go="jobs"><span data-icon="briefcase"></span><span>Bolsa de empleo</span></button>
+            <button class="access-card access-docs" data-go="documents"><span data-icon="folder"></span><span>Calidad documental</span></button>
+          </div>
+          <button class="assistant-card" data-go="chat"><span data-icon="bot"></span><span>Asistente virtual</span><span class="assistant-arrow" data-icon="chevron-right"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Gestión de usuarios -->
+    <section class="view inner-view" id="users" role="tabpanel" aria-labelledby="tab-users" hidden>
+      <header class="topbar internal-topbar" data-module="Gestión de usuarios"></header>
+      <div class="content">
+        <div class="page-heading"><h3>Usuarios</h3><button class="btn primary" id="add-user"><span data-icon="plus"></span>Nuevo usuario</button></div>
+        <div class="toolbar"><div class="input-icon search"><span data-icon="search"></span><input type="search" id="user-search" placeholder="Buscar usuarios..." aria-label="Buscar usuarios"></div></div>
+        <div class="card table-card">
+          <table>
+            <caption class="sr-only">Listado de usuarios</caption>
+            <thead><tr><th scope="col">Nombre</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col" class="actions-heading">Acciones</th></tr></thead>
+            <tbody id="user-rows"></tbody>
+          </table>
+          <div class="empty" id="users-empty" hidden>No se han encontrado usuarios.</div>
+          <div class="pagination" id="user-pagination" aria-label="Paginación de usuarios"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Horarios y guardias -->
+    <section class="view inner-view" id="calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+      <header class="topbar internal-topbar" data-module="Horarios y guardias"></header>
+      <div class="content">
+        <div class="page-heading"><h3>Calendario de guardias</h3></div>
+        <div class="card schedule">
+          <div class="calendar-area">
+            <div class="calendar-heading">
+              <button class="icon-btn" id="prev-month" aria-label="Mes anterior"><span data-icon="chevron-left"></span></button>
+              <h4 id="month-label" aria-live="polite"></h4>
+              <button class="icon-btn" id="next-month" aria-label="Mes siguiente"><span data-icon="chevron-right"></span></button>
+            </div>
+            <div class="calendar-grid" id="calendar-grid" aria-label="Calendario de lunes a viernes"></div>
+            <div class="legend"><span><i class="dot duty-dot"></i>Guardia</span><span><i class="dot absence-dot"></i>Ausencia</span></div>
+          </div>
+          <aside class="absence-panel" aria-label="Ausencias">
+            <h4>Ausencias</h4>
+            <p class="meta" id="absence-date">Selecciona un día</p>
+            <div id="absence-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Bolsa de empleo -->
+    <section class="view inner-view" id="jobs" role="tabpanel" aria-labelledby="tab-jobs" hidden>
+      <header class="topbar internal-topbar" data-module="Bolsa de empleo"></header>
+      <div class="content">
+        <div class="page-heading"><h3>Ofertas de empleo</h3><button class="btn primary" id="add-job"><span data-icon="plus"></span>Nueva oferta</button></div>
+        <div class="toolbar"><div class="input-icon search"><span data-icon="search"></span><input type="search" id="job-search" placeholder="Buscar ofertas..." aria-label="Buscar ofertas"></div></div>
+        <div class="job-list" id="job-list"></div>
+      </div>
+    </section>
+
+    <!-- 6. Calidad documental -->
+    <section class="view inner-view" id="documents" role="tabpanel" aria-labelledby="tab-documents" hidden>
+      <header class="topbar internal-topbar" data-module="Calidad documental"></header>
+      <div class="content">
+        <div class="page-heading"><h3>Documentos</h3><div class="toolbar-actions"><button class="icon-btn" id="refresh-docs" aria-label="Actualizar documentos" title="Actualizar documentos"><span data-icon="refresh"></span></button><button class="icon-btn" id="upload-doc" aria-label="Subir documento" title="Subir documento"><span data-icon="upload"></span></button><input id="file-input" type="file" accept=".pdf,.doc,.docx,.odt,.txt" hidden></div></div>
+        <div class="toolbar"><div class="input-icon search"><span data-icon="search"></span><input type="search" id="document-search" placeholder="Buscar documentos..." aria-label="Buscar documentos"></div></div>
+        <div class="card document-layout">
+          <nav id="folder-tree" class="folder-tree" aria-label="Carpetas documentales"></nav>
+          <div class="files-area"><h4 id="folder-title">Procedimientos</h4><div id="file-list"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Asistente virtual -->
+    <section class="view chat-view" id="chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+      <header class="topbar internal-topbar" data-module="Asistente virtual"></header>
+      <div class="chat-panel">
+        <header class="chat-heading"><span data-icon="bot"></span><h3>Asistente Virtual</h3></header>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversación">
+          <div class="message bot-message"><span class="bot-avatar" data-icon="bot" aria-hidden="true"></span><p>¡Hola! ¿En qué puedo ayudarte?</p></div>
+        </div>
+        <div class="chat-bottom">
+          <div class="suggestions" aria-label="Sugerencias"><button data-prompt="Guardias">Guardias</button><button data-prompt="Empleo">Empleo</button><button data-prompt="Calidad">Calidad</button></div>
+          <form id="chat-form" class="chat-form"><label class="sr-only" for="chat-input">Escribe tu pregunta</label><input id="chat-input" placeholder="Escribe tu pregunta..." autocomplete="off" required><button class="btn primary send-btn" type="submit" aria-label="Enviar mensaje"><span data-icon="send"></span></button></form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Diálogo compartido para las acciones que pertenecen a los módulos. -->
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-heading"><h4 id="modal-title"></h4><button type="button" class="icon-btn" id="close-modal" aria-label="Cerrar"><span data-icon="close"></span></button></div>
+    <div id="modal-body" class="modal-body"></div>
+  </dialog>
+  <div id="notice" class="toast" role="status" hidden></div>
+</body>
+</html>
